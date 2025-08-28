@@ -1,0 +1,246 @@
+{
+  "results": [
+    {
+      "fsq_place_id": "5b798cc7c9f907002cb60efb",
+      "latitude": 37.21900544271374,
+      "longitude": -80.40325657835156,
+      "categories": [
+        {
+          "fsq_category_id": "52e81612bcbc57f1066b7a0c",
+          "name": "Bubble Tea Shop",
+          "short_name": "Bubble Tea",
+          "plural_name": "Bubble Tea Shops",
+          "icon": {
+            "prefix": "https://ss3.4sqi.net/img/categories_v2/food/bubble_",
+            "suffix": ".png"
+          }
+        },
+        {
+          "fsq_category_id": "4bf58dd8d48988d142941735",
+          "name": "Asian Restaurant",
+          "short_name": "Asian",
+          "plural_name": "Asian Restaurants",
+          "icon": {
+            "prefix": "https://ss3.4sqi.net/img/categories_v2/food/asian_",
+            "suffix": ".png"
+          }
+        },
+        {
+          "fsq_category_id": "4bf58dd8d48988d1d2941735",
+          "name": "Sushi Restaurant",
+          "short_name": "Sushi",
+          "plural_name": "Sushi Restaurants",
+          "icon": {
+            "prefix": "https://ss3.4sqi.net/img/categories_v2/food/sushi_",
+            "suffix": ".png"
+          }
+        }
+      ],
+      "chains": [
+        {
+          "fsq_chain_id": "5568f133a7c8a9cf8ec4290f",
+          "name": "Kung Fu Tea"
+        }
+      ],
+      "date_created": "2018-08-19",
+      "date_refreshed": "2025-07-03",
+      "distance": 1618,
+      "extended_location": {
+        "dma": "Roanoke-Lynchburg",
+        "census_block_id": "511210207012000"
+      },
+      "link": "/places/5b798cc7c9f907002cb60efb",
+      "location": {
+        "address": "1200 S Main St",
+        "locality": "Blacksburg",
+        "region": "VA",
+        "postcode": "24060",
+        "country": "US",
+        "formatted_address": "1200 S Main St, Blacksburg, VA 24060"
+      },
+      "name": "Ninja Cafe",
+      "placemaker_url": "https://foursquare.com/placemakers/review-place/5b798cc7c9f907002cb60efb",
+      "related_places": {},
+      "social_media": {
+        "twitter": ""
+      },
+      "tel": "(540) 739-3133",
+      "website": "https://www.kungfutea.com"
+    },
+    {
+      "fsq_place_id": "6845daa61db21e67e8e7d081",
+      "latitude": 37.233564,
+      "longitude": -80.421842,
+      "categories": [
+        {
+          "fsq_category_id": "52e81612bcbc57f1066b7a0c",
+          "name": "Bubble Tea Shop",
+          "short_name": "Bubble Tea",
+          "plural_name": "Bubble Tea Shops",
+          "icon": {
+            "prefix": "https://ss3.4sqi.net/img/categories_v2/food/bubble_",
+            "suffix": ".png"
+          }
+        }
+      ],
+      "date_created": "2025-06-08",
+      "date_refreshed": "2025-06-08",
+      "distance": 709,
+      "extended_location": {
+        "dma": "Roanoke-Lynchburg",
+        "census_block_id": "511210203014013"
+      },
+      "link": "/places/6845daa61db21e67e8e7d081",
+      "location": {
+        "locality": "Blacksburg",
+        "region": "VA",
+        "postcode": "24060",
+        "country": "US",
+        "formatted_address": "Blacksburg, VA 24060"
+      },
+      "name": "Mogee Tea",
+      "placemaker_url": "https://foursquare.com/placemakers/review-place/6845daa61db21e67e8e7d081",
+      "related_places": {},
+      "social_media": {
+        "twitter": ""
+      }
+    },
+    {
+      "fsq_place_id": "4c8659e3d4e23704034c8a88",
+      "latitude": 37.233439840113846,
+      "longitude": -80.4226311573301,
+      "categories": [
+        {
+          "fsq_category_id": "4bf58dd8d48988d16a941735",
+          "name": "Bakery",
+          "short_name": "Bakery",
+          "plural_name": "Bakeries",
+          "icon": {
+            "prefix": "https://ss3.4sqi.net/img/categories_v2/food/bakery_",
+            "suffix": ".png"
+          }
+        },
+        {
+          "fsq_category_id": "4bf58dd8d48988d1e0931735",
+          "name": "Coffee Shop",
+          "short_name": "Coffee Shop",
+          "plural_name": "Coffee Shops",
+          "icon": {
+            "prefix": "https://ss3.4sqi.net/img/categories_v2/food/coffeeshop_",
+            "suffix": ".png"
+          }
+        },
+        {
+          "fsq_category_id": "4bf58dd8d48988d1c5941735",
+          "name": "Sandwich Spot",
+          "short_name": "Sandwich Spot",
+          "plural_name": "Sandwich Spots",
+          "icon": {
+            "prefix": "https://ss3.4sqi.net/img/categories_v2/food/deli_",
+            "suffix": ".png"
+          }
+        }
+      ],
+      "date_created": "2010-09-07",
+      "date_refreshed": "2025-07-12",
+      "distance": 762,
+      "email": "nextdoorbakeshop@gmail.com",
+      "extended_location": {
+        "dma": "Roanoke-Lynchburg",
+        "census_block_id": "511210203014018"
+      },
+      "link": "/places/4c8659e3d4e23704034c8a88",
+      "location": {
+        "address": "460 Turner St NW #204",
+        "locality": "Blacksburg",
+        "region": "VA",
+        "postcode": "24060",
+        "country": "US",
+        "formatted_address": "460 Turner St NW #204 (in Collegiate Square), Blacksburg, VA 24060"
+      },
+      "name": "Next Door Bake Shop",
+      "placemaker_url": "https://foursquare.com/placemakers/review-place/4c8659e3d4e23704034c8a88",
+      "related_places": {},
+      "social_media": {
+        "twitter": "nextdoorbake"
+      },
+      "store_id": "",
+      "tel": "(540) 951-2253",
+      "website": "http://www.nextdoorbakeshop.com"
+    },
+    {
+      "fsq_place_id": "4b72e82df964a520c98e2de3",
+      "latitude": 37.23432046628813,
+      "longitude": -80.43414324536789,
+      "categories": [
+        {
+          "fsq_category_id": "4bf58dd8d48988d1d2941735",
+          "name": "Sushi Restaurant",
+          "short_name": "Sushi",
+          "plural_name": "Sushi Restaurants",
+          "icon": {
+            "prefix": "https://ss3.4sqi.net/img/categories_v2/food/sushi_",
+            "suffix": ".png"
+          }
+        }
+      ],
+      "chains": [
+        {
+          "fsq_chain_id": "556e59f5bd6a82902e291f54"
+        }
+      ],
+      "date_created": "2010-02-10",
+      "date_refreshed": "2025-08-16",
+      "distance": 1748,
+      "extended_location": {
+        "dma": "Roanoke-Lynchburg",
+        "census_block_id": "511210203011005"
+      },
+      "link": "/places/4b72e82df964a520c98e2de3",
+      "location": {
+        "address": "801 University City Blvd",
+        "locality": "Blacksburg",
+        "region": "VA",
+        "postcode": "24060",
+        "country": "US",
+        "formatted_address": "801 University City Blvd, Blacksburg, VA 24060"
+      },
+      "name": "Sushi Factory",
+      "placemaker_url": "https://foursquare.com/placemakers/review-place/4b72e82df964a520c98e2de3",
+      "related_places": {
+        "parent": {
+          "fsq_place_id": "4bfad1735efe2d7fbd246e34",
+          "categories": [
+            {
+              "fsq_category_id": "4bf58dd8d48988d1fd941735",
+              "name": "Shopping Mall",
+              "short_name": "Mall",
+              "plural_name": "Shopping Malls",
+              "icon": {
+                "prefix": "https://ss3.4sqi.net/img/categories_v2/shops/mall_",
+                "suffix": ".png"
+              }
+            }
+          ],
+          "name": "University Mall"
+        }
+      },
+      "social_media": {
+        "twitter": ""
+      },
+      "tel": "(540) 951-2380",
+      "website": "http://sushifactoryandtea.com/index.html"
+    }
+  ],
+  "context": {
+    "geo_bounds": {
+      "circle": {
+        "center": {
+          "latitude": 37.2301,
+          "longitude": -80.4151
+        },
+        "radius": 10000
+      }
+    }
+  }
+}
