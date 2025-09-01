@@ -3,6 +3,7 @@ import Home from './pages/Home';
 import SignUp from './pages/SignUp';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
+import ShopReview from './pages/ShopReview';
 
 function App() {
   return (
@@ -12,6 +13,7 @@ function App() {
         <Route path="/signup" element={<SignUp />} />
         <Route path = "/login" element = {<Login />} />
         <Route path = "/dashboard" element = {<Dashboard/>}/>
+        <Route path = "/shop/:id/review" element = {<ShopReview/>}/>
       </Routes>
     </Router>
   );

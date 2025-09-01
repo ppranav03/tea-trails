@@ -1,23 +1,15 @@
-import { Link } from "react-router-dom";
+import Button from "./Button";
 
-export default function Navbar() {
+export default function Navbar({children}) {
   return (
-    <nav className="w-full bg-gradient-to-r from-green-300 via-yellow-200 to-pink-200 shadow-lg py-4 px-8 flex items-center justify-between rounded-b-xl mb-8">
-      <div className="text-2xl font-bold text-green-700 tracking-wide drop-shadow">Tea Trail</div>
-      <div className="flex space-x-6">
-        <Link
-          to="/"
-          className="text-green-700 font-semibold hover:text-pink-500 transition"
-        >
-          Home
-        </Link>
-        <Link
-          to="/signup"
-          className="text-green-700 font-semibold hover:text-pink-500 transition"
-        >
-          Sign Up
-        </Link>
-      </div>
-    </nav>
+      <nav className="w-full flex items-center justify-between bg-white bg-opacity-70 backdrop-blur-md px-6 py-4 rounded-xl shadow-md">
+        <h1 className="text-2xl font-bold text-green-700 drop-shadow-lg">Tea Trail</h1>
+        <div className="flex space-x-6 items-center">
+          <a href="/" className="text-gray-600 hover:text-green-600">Home</a>
+          <a href="/reviews" className="text-gray-600 hover:text-green-600">Reviews</a>
+          <a href="/about" className="text-gray-600 hover:text-green-600">About</a>
+          {children}
+        </div>
+      </nav>
   );
 }

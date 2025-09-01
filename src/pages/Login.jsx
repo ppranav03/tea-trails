@@ -46,7 +46,7 @@ export default function Login() {
     return (
         <Card>
         
-        <div className="flex flex-col items-center space-y-4 bg-white bg-opacity-80 rounded-xl shadow-lg p-8">
+        <div className="flex flex-col items-center justify-center space-y-4 bg-white bg-opacity-80 rounded-xl shadow-lg p-8">
             <h1 className="text-2xl font-bold mb-6 text-center">Login</h1>
 
             <input

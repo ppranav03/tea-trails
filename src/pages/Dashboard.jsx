@@ -6,7 +6,8 @@ import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import iconUrl from "leaflet/dist/images/marker-icon.png";
 import iconShadow from "leaflet/dist/images/marker-shadow.png";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
+import Navbar from "../components/Navbar";
 
 let DefaultIcon = L.icon({
   iconUrl,
@@ -21,7 +22,7 @@ export default function Dashboard() {
   const hasLocated = React.useRef(false);
   const navigate = useNavigate()
 
-    useEffect(() => {
+useEffect(() => {
     const checkSession = async () => {
         const { data } = await supabase.auth.getSession();
         if (!data.session || !data.session.user) {
@@ -31,61 +32,57 @@ export default function Dashboard() {
 
     checkSession();
 
-    const {
-        data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: { subscription },} = supabase.auth.onAuthStateChange((_event, session) => {
         if (!session || !session.user) {
         navigate("/login");
         }
     });
 
     return () => subscription.unsubscribe();
-    }, [navigate]);
+}, [navigate]);
 
-    useEffect(() => {
-        if (!hasLocated.current) return;
-        const options = {
-        method: 'GET',
-        headers: {
-            accept: 'application/json',
-            'X-Places-Api-Version': '2025-06-17',
-            authorization: 'Bearer OHPMC2A3QZM313DLUYGQXPIWS4EPGT0Q3QWBNTX0Y2WDUYIM'
-        }
-        };
 
-        const ll = `${center[0]},${center[1]}`;
-        fetch(`http://localhost:5000/api/places?query=bubble%20tea&ll=${ll}`)
-        .then(response => response.json())
-        .then(data => {
-            const newPlaces = data.results.map(place => {
-                return {'name': place.name, 'address' : place.location.formatted_address, 'latitude' : place.latitude, 'longitude' : place.longitude}
-                }
-
-            )
-            setBobaPlaces(newPlaces);
-            console.log(newPlaces)
-        })
-    }, [center]);
-
-    function MarkShops() {
-        const map = useMap();
-        useEffect(() => {
-            if (bobaPlaces.length > 0) {
-                bobaPlaces.forEach(place => {
-                    var marker = L.marker([place.latitude, place.longitude]).addTo(map);
-                    marker.bindPopup(`
-                        <p>${place.name}</p>
-                        <br>
-                        <p>${place.address}<p>
-                    `);
-                });
+useEffect(() => {
+    const ll = `${center[0]},${center[1]}`;
+    fetch(`http://localhost:5000/api/places?query=bubble%20tea&ll=${ll}`)
+    .then(response => response.json())
+    .then(data => {
+        const newPlaces = data.results.map(place => {
+            return {'id': place.fsq_place_id, 'name': place.name, 'address' : place.location.formatted_address, 'latitude' : place.latitude, 'longitude' : place.longitude}
             }
-        }, [bobaPlaces, map]);
 
-        return null;
-    }
+        )
+        setBobaPlaces(newPlaces);
+    })
+}, [center]);
 
-    function UserCenter() {
+// Getting Boba shop Markers
+function MarkShops({ bobaPlaces }) {
+    return (
+    <div>
+        {bobaPlaces.map(place => (
+        <Marker key={place.id} position={[place.latitude, place.longitude]}>
+            <Popup>
+            <div>
+                <p className="font-bold">{place.name}</p>
+                <p className="text-sm">{place.address}</p>
+                <Link
+                to={`/shop/${place.id}/review`}
+                state={{ name: place.name, location: place.address }}
+                className="text-green-700 underline"
+                >
+                Write a Review
+                </Link>
+            </div>
+            </Popup>
+        </Marker>
+        ))}
+    </div>
+    );
+}
+
+// Finds user center if they permit
+function UserCenter() {
     const map = useMapEvents({
         locationfound(located) {
         if (!hasLocated.current) {
@@ -101,40 +98,56 @@ export default function Dashboard() {
         map.locate();
         }
     }, []);
+    return null;
+}
+
+function NavigateMap({ setCenter }) {
+    const map = useMapEvents({
+        moveend: () => {
+        const newCenter = map.getCenter();
+        setCenter([newCenter.lat, newCenter.lng]);
+        },
+        zoomend: () => {
+        const newCenter = map.getCenter();
+        setCenter([newCenter.lat, newCenter.lng]);
+        }
+    });
 
     return null;
-    }
+}
 
-    const handleLogout = async() => {
-        const {error} = await supabase.auth.signOut();
-        if (error){
-            alert(`Sign out failed: ${error.message}`);
-        }
+
+const handleLogout = async() => {
+    const {error} = await supabase.auth.signOut();
+    if (error){
+        alert(`Sign out failed: ${error.message}`);
     }
+}
 
 
   return (
     <div className="min-h-screen flex flex-col items-start justify-start bg-gradient-to-br from-green-200 via-yellow-100 to-pink-200 space-y-6 p-6 font-mono">
-        <div className="flex flex-row items-center justify-between w-full">
-            <div className="flex flex-col justify-start bg-white bg-opacity-50 rounded-xl shadow-lg p-8">
-                <div className="flex flex-row space-x-4">
-                    <input
-                        type="search"
-                        id="search-input"
-                        placeholder="Find a Boba Shop"
-                        className="flex w-full px-4 py-2 rounded border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-300 mr-4"
-                        />
-                    <Button label="Search"/>
-                </div>
-            </div>
+      <Navbar>
+        <Button 
+            label="Sign Out"
+            action={handleLogout}
+          />
+        </Navbar>
 
-            <div className="flex justify-self-end-safe">
-                <Button 
-                    label = "Sign Out"
-                    action = {handleLogout}
-                />
-            </div>
+      <div className="flex flex-row items-center justify-between w-full">
+        <div className="flex bg-white bg-opacity-50 rounded-xl shadow-lg p-8">
+          <div className="flex flex-row justify-between">
+            <input
+              type="search"
+              id="search-input"
+              placeholder="Find a Boba Shop"
+              className="flex w-full px-4 py-2 rounded border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-300 mr-4"
+            />
+            <Button label="Search" />
+          </div>
         </div>
+      </div>
+
       <div
         style={{
           width: "100%",
@@ -149,12 +162,13 @@ export default function Dashboard() {
           zoom={13}
           style={{ height: "100%", width: "100%" }}
         >
-        <TileLayer
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        />        
-        <UserCenter/>
-        <MarkShops/>
+          <TileLayer
+            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          />        
+          <UserCenter />
+          <MarkShops bobaPlaces={bobaPlaces} />
+          <NavigateMap setCenter={setCenter}/>
         </MapContainer>
       </div>
     </div>
