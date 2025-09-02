@@ -8,10 +8,8 @@ export default function Button ({ label, path, action }) {
             if (action) action();
             if (path) navigate(path);
             }
-        }
-
-        >
-
+        }>
+            
         {label}
         </button>
     );

@@ -3,6 +3,7 @@ import { supabase } from '../utils/supabaseClient';
 import { useNavigate } from 'react-router-dom';
 import Button from '../components/Button';
 import Card from '../components/Card';
+import Navbar from '../components/Navbar';
 
 export default function Signup() {
   const navigate = useNavigate();
@@ -64,7 +65,7 @@ export default function Signup() {
 
   return (
     <Card>
-
+      <Navbar/>
       <div className="flex flex-col items-center space-y-4 bg-white bg-opacity-80 rounded-xl shadow-lg p-8">
         <h1 className="text-2xl font-bold mb-6 text-center">Sign Up</h1>
 
@@ -106,6 +107,13 @@ export default function Signup() {
           label = "Sign Up"
           action = {handleSignup}
           />
+
+        <p>Already have an account?</p>
+      
+          <Button
+          label = "Login"
+          path="/login"
+          /> 
       </div>
     </Card>
   );

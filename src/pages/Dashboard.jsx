@@ -48,7 +48,7 @@ useEffect(() => {
     .then(response => response.json())
     .then(data => {
         const newPlaces = data.results.map(place => {
-            return {'id': place.fsq_place_id, 'name': place.name, 'address' : place.location.formatted_address, 'latitude' : place.latitude, 'longitude' : place.longitude}
+            return {'id': place.fsq_place_id, 'name': place.name, 'address' : place.location.formatted_address, 'latitude' : place.latitude, 'longitude' : place.longitude, 'website' : place.website}
             }
 
         )
@@ -68,7 +68,7 @@ function MarkShops({ bobaPlaces }) {
                 <p className="text-sm">{place.address}</p>
                 <Link
                 to={`/shop/${place.id}/review`}
-                state={{ name: place.name, location: place.address }}
+                state={{ id: place.id, name: place.name, location: place.address, latitude : place.latitude, longitude : place.longitude, website: place}}
                 className="text-green-700 underline"
                 >
                 Write a Review
@@ -116,23 +116,9 @@ function NavigateMap({ setCenter }) {
     return null;
 }
 
-
-const handleLogout = async() => {
-    const {error} = await supabase.auth.signOut();
-    if (error){
-        alert(`Sign out failed: ${error.message}`);
-    }
-}
-
-
   return (
     <div className="min-h-screen flex flex-col items-start justify-start bg-gradient-to-br from-green-200 via-yellow-100 to-pink-200 space-y-6 p-6 font-mono">
-      <Navbar>
-        <Button 
-            label="Sign Out"
-            action={handleLogout}
-          />
-        </Navbar>
+      <Navbar/>
 
       <div className="flex flex-row items-center justify-between w-full">
         <div className="flex bg-white bg-opacity-50 rounded-xl shadow-lg p-8">

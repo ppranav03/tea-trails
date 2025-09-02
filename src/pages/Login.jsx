@@ -45,7 +45,7 @@ export default function Login() {
 
     return (
         <Card>
-        
+        <Navbar/>
         <div className="flex flex-col items-center justify-center space-y-4 bg-white bg-opacity-80 rounded-xl shadow-lg p-8">
             <h1 className="text-2xl font-bold mb-6 text-center">Login</h1>
 
@@ -68,6 +68,13 @@ export default function Login() {
             <Button
             label = "Login"
             action={handleLogin}
+            />
+
+            <p>Don't have an account?</p>
+
+            <Button
+            label = "Sign Up"
+            path="/signup"
             />
 
             { message ?? (
